@@ -34,5 +34,25 @@ enum DebugSample {
             }
         }
     }
+
+    /// The letter as a PDF with only a picture and no text, like a phone photo of the page:
+    /// yellowish light and a shadow across it, for trying the page looks.
+    static func pdf() -> URL {
+        let image = letter()
+        let bounds = CGRect(x: 0, y: 0, width: 595, height: 842)
+        let data = UIGraphicsPDFRenderer(bounds: bounds).pdfData { context in
+            context.beginPage()
+            image.draw(in: bounds)
+            let colors = [UIColor(red: 0.55, green: 0.5, blue: 0.4, alpha: 0.55).cgColor,
+                          UIColor(red: 0.95, green: 0.88, blue: 0.7, alpha: 0.25).cgColor]
+            if let shadow = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: colors as CFArray, locations: [0, 1]) {
+                context.cgContext.setBlendMode(.multiply)
+                context.cgContext.drawLinearGradient(shadow, start: .zero, end: CGPoint(x: bounds.maxX, y: bounds.maxY), options: [])
+            }
+        }
+        let url = URL.temporaryDirectory.appending(path: "Scan 0815.pdf")
+        try? data.write(to: url)
+        return url
+    }
 }
 #endif

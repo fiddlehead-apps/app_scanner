@@ -1,4 +1,6 @@
+import CoreImage.CIFilterBuiltins
 import CoreText
+import PDFKit
 import UIKit
 import Vision
 
@@ -45,6 +47,98 @@ nonisolated enum PDFMaker {
         guard let data = drawn.jpegData(compressionQuality: 0.72),
               let provider = CGDataProvider(data: data as CFData) else { return nil }
         return CGImage(jpegDataProviderSource: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
+    }
+
+    // MARK: Opened PDFs
+
+    private static let ciContext = CIContext()
+
+    /// The pages of a PDF as images in the chosen look, with their text read again.
+    @concurrent static func redraw(_ pdf: Data, look: PageLook) async -> [Page] {
+        guard let document = PDFDocument(data: pdf) else { return [] }
+        var pages: [Page] = []
+        for index in 0..<document.pageCount {
+            guard let page = document.page(at: index), let image = render(page, look: look, maxSide: maxSide) else { continue }
+            pages.append(Page(image: image, lines: read(image)))
+        }
+        return pages
+    }
+
+    /// The first page in the chosen look, smaller, for the preview.
+    @concurrent static func preview(_ pdf: Data, look: PageLook) async -> CGImage? {
+        guard let page = PDFDocument(data: pdf)?.page(at: 0) else { return nil }
+        return render(page, look: look, maxSide: 1200)
+    }
+
+    /// The text of a PDF: its own text layer, or else what text recognition reads from the pages.
+    @concurrent static func text(of pdf: Data) async -> String {
+        guard let document = PDFDocument(data: pdf) else { return "" }
+        let own = document.string?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        if !own.isEmpty { return own }
+        return (0..<document.pageCount).compactMap { document.page(at: $0) }
+            .compactMap { render($0, look: .original, maxSide: maxSide) }
+            .map { read($0).map(\.text).joined(separator: "\n") }
+            .joined(separator: "\n\n")
+    }
+
+    /// The same PDF with new title, author, subject and keywords; pages stay untouched.
+    @concurrent static func retitle(_ pdf: Data, title: String, info: DocumentInfo?) async -> Data? {
+        guard let document = PDFDocument(data: pdf) else { return nil }
+        var attributes = document.documentAttributes ?? [:]
+        attributes[PDFDocumentAttribute.titleAttribute] = title
+        if let info {
+            if !info.sender.isEmpty { attributes[PDFDocumentAttribute.authorAttribute] = info.sender }
+            if !info.summary.isEmpty { attributes[PDFDocumentAttribute.subjectAttribute] = info.summary }
+            attributes[PDFDocumentAttribute.keywordsAttribute] = [info.kind.label] + info.keywords
+        }
+        document.documentAttributes = attributes
+        return document.dataRepresentation()
+    }
+
+    /// Draws a PDF page into a picture at most `maxSide` pixels long, then applies the look.
+    private static func render(_ page: PDFPage, look: PageLook, maxSide: CGFloat) -> CGImage? {
+        let box = page.bounds(for: .cropBox)
+        let turned = page.rotation % 180 != 0
+        let points = turned ? CGSize(width: box.height, height: box.width) : box.size
+        let scale = maxSide / max(points.width, points.height, 1)
+        let size = CGSize(width: (points.width * scale).rounded(), height: (points.height * scale).rounded())
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = true
+        let drawn = UIGraphicsImageRenderer(size: size, format: format).image { context in
+            UIColor.white.setFill()
+            context.fill(CGRect(origin: .zero, size: size))
+            // PDF pages have y pointing up.
+            context.cgContext.translateBy(x: 0, y: size.height)
+            context.cgContext.scaleBy(x: scale, y: -scale)
+            page.draw(with: .cropBox, to: context.cgContext)
+        }
+        guard look != .original, let cgImage = drawn.cgImage else { return compress(drawn) }
+        let image = filter(CIImage(cgImage: cgImage), look: look)
+        let space = look == .enhanced ? CGColorSpace(name: CGColorSpace.sRGB) : CGColorSpace(name: CGColorSpace.genericGrayGamma2_2)
+        guard let space,
+              let data = ciContext.jpegRepresentation(of: image, colorSpace: space,
+                                                      options: [kCGImageDestinationLossyCompressionQuality as CIImageRepresentationOption: 0.72]),
+              let provider = CGDataProvider(data: data as CFData) else { return nil }
+        return CGImage(jpegDataProviderSource: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
+    }
+
+    /// Evens out light and shadows like a scanner; grey and black & white on top of that.
+    private static func filter(_ image: CIImage, look: PageLook) -> CIImage {
+        let enhancer = CIFilter.documentEnhancer()
+        enhancer.inputImage = image
+        enhancer.amount = 1
+        guard var result = enhancer.outputImage?.cropped(to: image.extent) else { return image }
+        if look == .enhanced { return result }
+        let grey = CIFilter.colorControls()
+        grey.inputImage = result
+        grey.saturation = 0
+        grey.contrast = 1.1
+        result = grey.outputImage ?? result
+        if look == .grayscale { return result }
+        let threshold = CIFilter.colorThresholdOtsu()
+        threshold.inputImage = result
+        return threshold.outputImage ?? result
     }
 
     /// Text recognition with Vision, on the device. Languages are detected automatically.

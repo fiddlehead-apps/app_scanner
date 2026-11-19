@@ -3,6 +3,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 extension Processor: Identifiable {}
+extension PDFEditor: Identifiable {}
 
 struct HomeView: View {
     @Bindable var store: Store
@@ -15,6 +16,10 @@ struct HomeView: View {
     /// Pages from the camera, processed once the camera is gone.
     @State private var captured: [UIImage] = []
     @State private var processor: Processor?
+    @State private var pickPDF = false
+    @State private var editor: PDFEditor?
+    /// A scan opened from the iPhone's search.
+    @State private var openRecord: UUID?
     @State private var scanAgain = false
     @State private var search = ""
     @State private var error: String?
@@ -35,6 +40,7 @@ struct HomeView: View {
             .background(Color.bg)
             .toolbar(.hidden, for: .navigationBar)
             .safeAreaInset(edge: .bottom) { scanButtons }
+            .navigationDestination(item: $openRecord) { DocumentView(store: store, id: $0) }
         }
         .fullScreenCover(isPresented: $showCamera, onDismiss: startProcessing) {
             DocumentCamera { images in
@@ -48,11 +54,15 @@ struct HomeView: View {
         }) { processor in
             ProcessingView(processor: processor, store: store) { scanAgain = true }
         }
+        .sheet(item: $editor) { editor in PDFEditView(editor: editor, store: store) }
         .sheet(isPresented: $showSettings) { SettingsView(store: store) }
         .fileImporter(isPresented: $pickFolder, allowedContentTypes: [.folder]) { result in
             do { try store.addFolder(result.get()) } catch { self.error = error.localizedDescription }
         }
         .onChange(of: photos) { _, items in importPhotos(items) }
+        .onContinueUserActivity(Spotlight.activityType) { activity in
+            if let id = Spotlight.recordID(activity), store.records.contains(where: { $0.id == id }) { openRecord = id }
+        }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { aiStatus = Assistant.status }
         }
@@ -212,8 +222,15 @@ struct HomeView: View {
             PhotosPicker(selection: $photos, maxSelectionCount: 20, matching: .images) {
                 Label("Photos", systemImage: "photo.on.rectangle")
             }
-            .buttonStyle(BigButtonStyle(primary: !DocumentCamera.isSupported))
-            .frame(maxWidth: DocumentCamera.isSupported ? 150 : .infinity)
+            .modifier(SecondaryButton(big: !DocumentCamera.isSupported))
+            Button { pickPDF = true } label: {
+                Label("PDF", systemImage: "doc.richtext")
+            }
+            .buttonStyle(TileButtonStyle())
+            // Its own view: two file importers on the same view get in each other's way.
+            .fileImporter(isPresented: $pickPDF, allowedContentTypes: [.pdf]) { result in
+                if case .success(let url) = result { editor = PDFEditor(file: url, store: store) }
+            }
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 10)
@@ -298,15 +315,26 @@ struct HomeView: View {
     }
 
     #if DEBUG
-    /// For screenshots in the simulator: `-debugScreen settings` or `sample` (scans a generated letter).
+    /// For screenshots in the simulator: `-debugScreen settings`, `sample` (scans a generated letter)
+    /// or `pdf` (opens the letter as a PDF).
     private func openDebugScreen() {
         switch UserDefaults.standard.string(forKey: "debugScreen") {
         case "settings": showSettings = true
         case "sample": process([DebugSample.letter()])
+        case "pdf": editor = PDFEditor(file: DebugSample.pdf(), store: store)
         default: break
         }
     }
     #endif
+}
+
+/// Photos is a big button when there's no camera, else a small tile like PDF.
+private struct SecondaryButton: ViewModifier {
+    let big: Bool
+
+    func body(content: Content) -> some View {
+        if big { content.buttonStyle(BigButtonStyle(primary: true)) } else { content.buttonStyle(TileButtonStyle()) }
+    }
 }
 
 struct RecordRow: View {

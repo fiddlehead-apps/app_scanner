@@ -48,6 +48,20 @@ nonisolated enum DocumentKind: String, Codable, CaseIterable, Sendable {
     }
 }
 
+/// How the pages of an opened PDF are redrawn. Original leaves them as they are.
+nonisolated enum PageLook: String, CaseIterable, Sendable {
+    case original, enhanced, grayscale, blackAndWhite
+
+    var label: String {
+        switch self {
+        case .original: String(localized: "Original")
+        case .enhanced: String(localized: "Enhanced")
+        case .grayscale: String(localized: "Grayscale")
+        case .blackAndWhite: String(localized: "Black & White")
+        }
+    }
+}
+
 /// What Apple Intelligence read from a document. Empty strings mean "not found".
 nonisolated struct DocumentInfo: Codable, Hashable, Sendable {
     var title: String
@@ -58,6 +72,13 @@ nonisolated struct DocumentInfo: Codable, Hashable, Sendable {
     var amount: String
     var summary: String
     var keywords: [String]
+
+    /// The date printed on the document at noon, so no time zone moves it to another day.
+    var printedDate: Date? {
+        guard let day = try? Date(date, strategy: .iso8601.year().month().day()) else { return nil }
+        let parts = Calendar(identifier: .gregorian).dateComponents(in: TimeZone(identifier: "UTC")!, from: day)
+        return Calendar.current.date(from: DateComponents(year: parts.year, month: parts.month, day: parts.day, hour: 12))
+    }
 }
 
 /// One saved document, for the history on the start screen.

@@ -47,6 +47,32 @@ struct BigButtonStyle: ButtonStyle {
     }
 }
 
+/// Small outlined button with the icon above the title, next to a big button.
+struct TileButtonStyle: ButtonStyle {
+    @Environment(\.isEnabled) private var enabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .labelStyle(TileLabelStyle())
+            .frame(width: 76, height: 58)
+            .foregroundStyle(Color.ink)
+            .background(Color.surface, in: .rect(cornerRadius: 16))
+            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Color.line, lineWidth: 1.5))
+            .opacity(enabled ? 1 : 0.45)
+            .scaleEffect(configuration.isPressed ? 0.97 : 1)
+            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
+    }
+}
+
+private struct TileLabelStyle: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        VStack(spacing: 4) {
+            configuration.icon.font(.system(size: 18, weight: .semibold))
+            configuration.title.font(.system(size: 12, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.8)
+        }
+    }
+}
+
 /// Press feedback for cards and tiles that bring their own background.
 struct PressStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
