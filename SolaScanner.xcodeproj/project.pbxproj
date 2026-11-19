@@ -12,8 +12,18 @@
 		C10000000000000000000111 /* SolaScanner-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "SolaScanner-Info.plist"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		C10000000000000000000202 /* Exceptions for "SolaScanner" folder in "SolaScanner" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				README.md,
+			);
+			target = C10000000000000000000601 /* SolaScanner */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		C10000000000000000000201 /* SolaScanner */ = {isa = PBXFileSystemSynchronizedRootGroup; path = SolaScanner; sourceTree = "<group>"; };
+		C10000000000000000000201 /* SolaScanner */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (C10000000000000000000202 /* Exceptions for "SolaScanner" folder in "SolaScanner" target */, ); path = SolaScanner; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */

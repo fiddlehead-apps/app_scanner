@@ -5,8 +5,14 @@
 #   ./build.sh --no-install     build for the iPhone, don't install
 #   ./build.sh --install-only   don't build, install the last build
 #   ./build.sh --sim            build for the simulator without signing (quick compile check)
+#   ./build.sh --archive        archive for App Store Connect; upload it from Xcode's Organizer
+#   ./build.sh --testflight     archive and upload to App Store Connect (TestFlight)
 #
 # Environment:
+#   BUILD_NUMBER  build number for --archive/--testflight (default: date and time, e.g. 20261119.1430)
+#   ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_PATH
+#               App Store Connect API key for the upload (optional; without it the
+#               account signed in to Xcode is used)
 #   DEVICE_ID   iPhone to install on (default: the one paired physical iPhone;
 #               "xcrun devicectl list devices" shows the IDs)
 #   TEAM_ID     Apple team for signing (default: SOLA_TEAM from Config/Config.xcconfig,
@@ -36,6 +42,8 @@ for arg in "$@"; do
     --no-install)   INSTALL=0 ;;
     --install-only) MODE=install ;;
     --sim)          MODE=sim ;;
+    --archive)      MODE=archive ;;
+    --testflight)   MODE=testflight ;;
     -h|--help)      sed -n '2,/^$/p' "$HERE/$(basename "$0")" | sed -e '$d' -e 's/^# \{0,1\}//'; exit 0 ;;
     *)              echo "Unknown argument: $arg (see --help)"; exit 2 ;;
   esac
@@ -136,6 +144,33 @@ case "$MODE" in
           -destination 'generic/platform=iOS' -derivedDataPath "$OUT/$APP_KEY-device" \
           -allowProvisioningUpdates "${SETTINGS[@]}" build; then
       [ "$INSTALL" = 1 ] && install_device
+    fi
+    ;;
+  archive|testflight)
+    # A new, higher build number for every upload. App Store Connect rejects a number it has seen.
+    BUILD_NUMBER="${BUILD_NUMBER:-$(date +%Y%m%d.%H%M)}"
+    # In Xcode's archive folder, so the Organizer lists it.
+    ARCHIVE="$HOME/Library/Developer/Xcode/Archives/$(date +%Y-%m-%d)/$NAME $BUILD_NUMBER.xcarchive"
+    if step "$NAME archive (build $BUILD_NUMBER)" "$OUT/$APP_KEY-archive.log" \
+        xcodebuild -project "$PROJECT" -scheme "$SCHEME" -configuration Release \
+          -destination 'generic/platform=iOS' -derivedDataPath "$OUT/$APP_KEY-archive" \
+          -archivePath "$ARCHIVE" -allowProvisioningUpdates \
+          CURRENT_PROJECT_VERSION="$BUILD_NUMBER" "${SETTINGS[@]}" archive; then
+      echo "    Archive: $ARCHIVE"
+      if [ "$MODE" = testflight ]; then
+        AUTH=()
+        if [ -n "$ASC_KEY_ID" ] && [ -n "$ASC_ISSUER_ID" ] && [ -n "$ASC_KEY_PATH" ]; then
+          AUTH=(-authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+                -authenticationKeyPath "$ASC_KEY_PATH")
+        fi
+        step "Upload to App Store Connect" "$OUT/$APP_KEY-upload.log" \
+          xcodebuild -exportArchive -archivePath "$ARCHIVE" \
+            -exportOptionsPlist "$HERE/Config/ExportOptions-TestFlight.plist" \
+            -exportPath "$OUT/$APP_KEY-export" -allowProvisioningUpdates "${AUTH[@]}" \
+          && echo "    Uploaded. App Store Connect emails you when the build is processed."
+      else
+        echo "    Upload it in Xcode: Window → Organizer → Archives → Distribute App."
+      fi
     fi
     ;;
 esac
