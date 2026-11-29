@@ -41,13 +41,13 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Scannt Dokumente. Die Texterkennung läuft auf diesem iPhone."
+            "value": "Scannt Dokumente. Die Texterkennung läuft auf diesem Gerät."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Scans documents. Text recognition runs on this iPhone."
+            "value": "Scans documents. Text recognition runs on this device."
           }
         }
       }

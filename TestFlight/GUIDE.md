@@ -14,7 +14,7 @@ to 10,000 people by email or public link, after a short Beta App Review).
 | `Config/ExportOptions-TestFlight.plist` | Tells Xcode to sign the archive for App Store Connect and upload it. |
 | `build.sh --archive` | Archives a Release build into Xcode's archive folder, for uploading from the Organizer. |
 | `build.sh --testflight` | Archives and uploads in one go. |
-| `docs/privacy.html` | Privacy policy (German and English) to put online. Needed for external testing. |
+| [Privacy policy](https://fiddlehead.eu/sola-scanner/privacy/) | On fiddlehead.eu (repository `fiddlehead.eu`, `sola-scanner/privacy.md`). Needed for external testing. |
 | This guide | The steps, plus every text App Store Connect asks for (sections 4 and 8). |
 
 Every archive gets a new build number from the date and time, such as
@@ -161,18 +161,10 @@ There's no review. The build is available as soon as processing is done.
 
 ### 8.1 Put the privacy policy online
 
-External testing needs a privacy policy URL.
-
-1. Fill in the placeholders in `docs/privacy.html`: `[Name]`, the address and
-   `[Kontakt-E-Mail]` / `[contact email]`. German law (DSGVO) requires a
-   name and an address you can be reached at.
-2. Commit and push.
-3. GitHub → `fiddlehead-apps/app_scanner` → **Settings** → **Pages** →
-   *Deploy from a branch*. Pick branch `main`, folder `/docs`, and **Save**.
-4. After about a minute, the policy is at
-   `https://fiddlehead-apps.github.io/app_scanner/privacy.html`.
-
-You can host the file on your own website instead. Any public URL works.
+External testing needs a privacy policy URL. The policy is on the Fiddlehead
+website, in the `fiddlehead.eu` repository (`sola-scanner/privacy.md`). Commit
+and push that repository; GitHub Pages publishes it at
+`https://fiddlehead.eu/sola-scanner/privacy/`.
 
 ### 8.2 Fill in the Test Information
 
@@ -198,14 +190,14 @@ The remaining fields:
 | --- | --- |
 | Feedback Email | the address that should receive tester feedback |
 | Marketing URL | leave empty |
-| Privacy Policy URL | `https://fiddlehead-apps.github.io/app_scanner/privacy.html` |
+| Privacy Policy URL | `https://fiddlehead.eu/sola-scanner/privacy/` |
 | Beta App Review contact | your first and last name, phone and email (only Apple sees these) |
 | Sign-in required | **No** |
 
 **Review Notes:**
 
 ```text
-No account or sign-in. To test: tap "Scan" and point the camera at any printed page. "Photos" and "PDF" use existing images or PDFs instead. Scans are saved to Files > On My iPhone > Sola Scanner unless another folder is chosen under "Save to". Reading title, sender and date needs a device with Apple Intelligence turned on; without it, the app saves the PDF with text recognition only. All processing happens on the device; the app makes no network requests.
+No account or sign-in. To test: tap "Scan" and point the camera at any printed page. "Photos" and "PDF" use existing images or PDFs instead. Scans are saved to Files > On My iPhone (or On My iPad) > Sola Scanner unless another folder is chosen under "Save to". Reading title, sender and date needs a device with Apple Intelligence turned on; without it, the app saves the PDF with text recognition only. All processing happens on the device; the app makes no network requests.
 ```
 
 ### 8.3 Create the group and submit

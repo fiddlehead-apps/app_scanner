@@ -221,7 +221,7 @@
 				INFOPLIST_FILE = "Config/SolaScanner-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Sola Scanner";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
-				INFOPLIST_KEY_NSCameraUsageDescription = "Scans documents. Text recognition runs on this iPhone.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Scans documents. Text recognition runs on this device.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -247,7 +247,7 @@
 				INFOPLIST_FILE = "Config/SolaScanner-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Sola Scanner";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
-				INFOPLIST_KEY_NSCameraUsageDescription = "Scans documents. Text recognition runs on this iPhone.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Scans documents. Text recognition runs on this device.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";

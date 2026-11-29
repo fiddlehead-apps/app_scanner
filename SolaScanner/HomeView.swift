@@ -114,7 +114,7 @@ struct HomeView: View {
                         .foregroundStyle(Color.ink)
                         .lineLimit(1)
                     if store.currentFolder.isLocal {
-                        Text("Files app → On My iPhone")
+                        Text(UIDevice.current.userInterfaceIdiom == .pad ? String(localized: "Files app → On My iPad") : String(localized: "Files app → On My iPhone"))
                             .font(.system(size: 13))
                             .foregroundStyle(Color.muted)
                     }
@@ -315,13 +315,18 @@ struct HomeView: View {
     }
 
     #if DEBUG
-    /// For screenshots in the simulator: `-debugScreen settings`, `sample` (scans a generated letter)
-    /// or `pdf` (opens the letter as a PDF).
+    /// For screenshots in the simulator: `-debugScreen settings`, `sample` (scans a generated letter),
+    /// `pdf` (opens the letter as a PDF, enhanced look) or `document` (shows the newest scan).
     private func openDebugScreen() {
         switch UserDefaults.standard.string(forKey: "debugScreen") {
         case "settings": showSettings = true
         case "sample": process([DebugSample.letter()])
-        case "pdf": editor = PDFEditor(file: DebugSample.pdf(), store: store)
+        case "pdf":
+            let editor = PDFEditor(file: DebugSample.pdf(), store: store)
+            self.editor = editor
+            // Shows the enhanced look once the file is loaded.
+            Task { try? await Task.sleep(for: .seconds(2)); editor.look = .enhanced }
+        case "document": openRecord = store.records.first?.id
         default: break
         }
     }

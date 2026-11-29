@@ -42,7 +42,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Recent scans")
                 } footer: {
-                    Text("Text recognition and Apple Intelligence run on this iPhone. No account, no server, nothing leaves the device.")
+                    Text("Text recognition and Apple Intelligence run on this device. No account, no server, nothing is uploaded.")
                 }
             }
             .navigationTitle("Settings")

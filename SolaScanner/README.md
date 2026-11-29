@@ -115,7 +115,9 @@ Connect rejects the upload (ITMS-91053).
 - `Assistant` [Assistant.swift]:
   - `status`: `ready`, `notEnabled`, `notReady` or `unsupported`, each with a
     localized message.
-  - `describe(_ text:) async -> DocumentInfo?`
+  - `describe(_ text:) async -> DocumentInfo?`. The prompt names the
+    document's language, detected with `NLLanguageRecognizer`, so title,
+    summary and keywords come out in that language.
   - `@Generable struct Facts`: the structure the model fills in.
 - `Files` [Files.swift]:
   - `localFolder` is `URL.documentsDirectory`.
@@ -168,9 +170,11 @@ Connect rejects the upload (ITMS-91053).
 
 ### Launch arguments (DEBUG only)
 
-`-debugScreen sample` scans `DebugSample.letter()`. `-debugScreen pdf` opens
-`DebugSample.pdf()` in `PDFEditor`. `-debugScreen settings` opens the settings
-[HomeView.swift:openDebugScreen].
+`-debugScreen sample` scans `DebugSample.letter()` (German when the app runs in
+German, else English). `-debugScreen pdf` opens `DebugSample.pdf()` in
+`PDFEditor` and switches to the enhanced look after two seconds.
+`-debugScreen document` opens the newest scan. `-debugScreen settings` opens the
+settings [HomeView.swift:openDebugScreen]. `AppStore/screenshots.sh` uses them.
 
 ## Invariants
 

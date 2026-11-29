@@ -137,12 +137,12 @@
         }
       }
     },
-    "Apple Intelligence reads title, sender, date and amount. Runs on this iPhone.": {
+    "Apple Intelligence reads title, sender, date and amount. Runs on this device.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple Intelligence liest Titel, Absender, Datum und Betrag. Läuft auf diesem iPhone."
+            "value": "Apple Intelligence liest Titel, Absender, Datum und Betrag. Läuft auf diesem Gerät."
           }
         }
       }
@@ -343,6 +343,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dateiname"
+          }
+        }
+      }
+    },
+    "Files app → On My iPad": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateien-App → Auf meinem iPad"
           }
         }
       }
@@ -813,12 +823,12 @@
         }
       }
     },
-    "Text recognition and Apple Intelligence run on this iPhone. No account, no server, nothing leaves the device.": {
+    "Text recognition and Apple Intelligence run on this device. No account, no server, nothing is uploaded.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Texterkennung und Apple Intelligence laufen auf diesem iPhone. Kein Konto, kein Server, nichts verlässt das Gerät."
+            "value": "Texterkennung und Apple Intelligence laufen auf diesem Gerät. Kein Konto, kein Server, nichts wird hochgeladen."
           }
         }
       }
@@ -953,12 +963,12 @@
         }
       }
     },
-    "This iPhone doesn't support Apple Intelligence. Scans are saved with text recognition only.": {
+    "This device doesn't support Apple Intelligence. Scans are saved with text recognition only.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dieses iPhone unterstützt Apple Intelligence nicht. Scans werden nur mit Texterkennung gespeichert."
+            "value": "Dieses Gerät unterstützt Apple Intelligence nicht. Scans werden nur mit Texterkennung gespeichert."
           }
         }
       }

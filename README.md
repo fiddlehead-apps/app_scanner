@@ -224,17 +224,26 @@ iPhone build fails because of that, wait, or sign with the paid team
 The simulator has no camera pages to scan. Debug builds accept these launch
 arguments:
 
-- `-debugScreen sample` scans a generated sample letter. This runs the whole
+- `-debugScreen sample` scans a generated sample letter (German or English,
+  following the app language). This runs the whole
   flow, including Apple Intelligence, which works in the simulator on a Mac
   that has Apple Intelligence.
 - `-debugScreen pdf` opens the sample as a PDF without text, with a color cast
-  and shadows like a photo, for trying out the page looks.
+  and shadows like a photo, and switches to the enhanced look.
+- `-debugScreen document` opens the newest scan.
 - `-debugScreen settings` opens the settings.
+
+`AppStore/screenshots.sh` takes the App Store screenshots with these screens,
+in German and English, on the iPhone and iPad simulators.
 
 To rebuild the icon, run `python3 tools/make_icon.py`.
 
-To ship a beta, follow [TestFlight/GUIDE.md](./TestFlight/GUIDE.md).
-`docs/privacy.html` is the privacy policy, served by GitHub Pages from `/docs`.
+To ship a beta, follow [TestFlight/GUIDE.md](./TestFlight/GUIDE.md). To release
+in the App Store, follow [AppStore/GUIDE.md](./AppStore/GUIDE.md); the store
+texts are in [AppStore/LISTING.md](./AppStore/LISTING.md).
+The app page, privacy policy and support page live on the Fiddlehead website
+(repository `fiddlehead-apps/fiddlehead.eu`, folder `sola-scanner/`):
+<https://fiddlehead.eu/sola-scanner/>.
 
 ## System Verification
 
