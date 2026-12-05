@@ -6,7 +6,8 @@
 #
 # Builds a Debug version (its -debugScreen launch arguments open the screens), fills the list
 # with made-up scans (seed.py), scans a generated letter, then saves the screens to
-# AppStore/screenshots/<language>/<device>-<n>-<screen>.png.
+# AppStore/screenshots/<de-DE|en-US>/<device>-<n>-<screen>.png, where fastlane metadata
+# uploads them from.
 #
 # Environment:
 #   IPHONE, IPAD   simulator names (default: iPhone 18 Pro Max, iPad Pro 13-inch (M5))
@@ -31,8 +32,9 @@ xcodebuild -project "$ROOT/SolaScanner.xcodeproj" -scheme SolaScanner -configura
 
 # shoot device lang
 shoot() {
-  local device="$1" lang="$2" kind="$3" dir="$HERE/screenshots/$2"
+  local device="$1" lang="$2" kind="$3"
   local locale; [ "$lang" = de ] && locale=de_DE || locale=en_US
+  local dir="$HERE/screenshots/${locale/_/-}"   # fastlane folder names: de-DE, en-US
   local args=(-AppleLanguages "($lang)" -AppleLocale "$locale")
   mkdir -p "$dir"
   echo "$device, $lang"
@@ -76,4 +78,6 @@ for lang in "${LANGS[@]}"; do
   shoot "$IPHONE" "$lang" iphone
   shoot "$IPAD" "$lang" ipad
 done
+# The simulator saves PNGs with an alpha channel, which App Store Connect rejects.
+swift "$ROOT/tools/noalpha.swift" "$HERE"/screenshots/*/*.png
 echo "Done: $HERE/screenshots"

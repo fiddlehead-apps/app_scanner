@@ -56,17 +56,14 @@ TestFlight and quickly check:
 In [App Store Connect](https://appstoreconnect.apple.com) → **Apps** → **Sola
 Scanner** → **App Information** (left, under *General*):
 
-1. **Localizable Information**: name `Sola Scanner`, subtitle and privacy policy
-   URL from LISTING.md.
-2. Top right, next to the language, add the second language (English or German,
-   whichever isn't the primary one), and fill in name, subtitle and privacy
-   policy URL for it too.
-3. **Category**: Productivity, secondary Utilities.
-4. **Content Rights**: "No, it does not contain, show, or access third-party
+`fastlane metadata` (step 8) fills in name, subtitle, privacy policy URL,
+categories and the age rating for both languages. By hand, here:
+
+1. **Content Rights**: "No, it does not contain, show, or access third-party
    content."
-5. **Age Rating**: click *Set Up Age Ratings* and answer as in LISTING.md (all
-   "None" / "No"). The result is 4+.
-6. Click **Save**.
+2. **Age Rating**: check that it shows 4+ after step 8 (`metadata/age_rating.json`,
+   all "None" / "No").
+3. Click **Save**.
 
 ## Step 5: Pricing and Availability
 
@@ -102,9 +99,6 @@ Union Digital Services Act (DSA) trader requirements* explains it.
 
 ## Step 8: Fill in version 1.0
 
-Left, under *iOS App*, open **1.0 Prepare for Submission**. Do this for each
-language (switch top right).
-
 1. **Screenshots**: make them first:
 
    ```sh
@@ -113,33 +107,38 @@ language (switch top right).
 
    This builds a Debug version, starts the iPhone 18 Pro Max and iPad Pro 13"
    simulators, fills the list with made-up scans, scans a generated letter and
-   saves 5 screens per device and language to `AppStore/screenshots/de` and
-   `/en`. It takes about 5 minutes. Apple Intelligence must be on on this Mac.
+   saves 5 screens per device and language to `AppStore/screenshots/de-DE` and
+   `/en-US`, without alpha channel. It takes about 5 minutes. Apple Intelligence
+   must be on on this Mac.
 
-   Drag `iphone-1…5` into **iPhone 6.9" Display** and `ipad-1…5` into **iPad
-   13" Display**, in order. Use the German files for German, the English files
-   for English.
+2. **Texts, screenshots, review notes**, with the API key and `ASC_REVIEW_PHONE`
+   set (see the top of `fastlane/Fastfile`):
 
-2. **Promotional Text**, **Description**, **Keywords**, **Support URL**,
-   **Marketing URL**: from LISTING.md.
-3. **Build**: click *Add Build* and pick the build from step 3. Export
-   compliance isn't asked: `Config/SolaScanner-Info.plist` already answers it.
-4. **General App Information**: upload no app icon here (it comes from the
-   build). **Copyright**: `2026 Christoph Schneider`.
-5. **App Review Information**: sign-in required *off*; your name, phone and
-   email; paste the notes from LISTING.md.
-6. **App Store Version Release**: *Manually release this version*.
-7. Click **Save**.
+   ```sh
+   fastlane metadata
+   ```
+
+   It checks the length limits first (`fastlane check`), then uploads the texts
+   from `AppStore/metadata/`, the screenshots (replacing those already there),
+   copyright, categories, age rating and the App Review contact and notes for
+   both languages. It neither uploads a build nor submits.
+3. **Build**: once the build from step 3 is processed:
+
+   ```sh
+   fastlane select_build build:<build number>
+   ```
+
+   (or *Add Build* in App Store Connect). Export compliance isn't asked:
+   `Config/SolaScanner-Info.plist` already answers it.
+4. In App Store Connect, check **App Store Version Release**: *Manually release
+   this version*. Click **Save** if you changed anything.
+
+`fastlane status` shows the versions, their state, the attached build and the
+latest uploads.
 
 Optional, newer field: **Accessibility** (Accessibility Nutrition Labels). Only
 declare features you have actually checked (for example VoiceOver, Larger Text,
 Dark Interface). You can skip it.
-
-To check the texts before pasting:
-
-```sh
-python3 AppStore/check_listing.py
-```
 
 ## Step 9: Submit
 
@@ -176,10 +175,10 @@ git tag v1.0 && git push --tags
 1. Raise the version: in Xcode, target *SolaScanner* → *General* → *Version*
    (for example `1.1`), or `MARKETING_VERSION` in `project.pbxproj` (Debug and
    Release).
-2. Test with TestFlight as before (`./build.sh --testflight`).
+2. Test with TestFlight as before (`./build.sh --testflight` or `fastlane build`).
 3. In App Store Connect, click **+** next to *iOS App* and enter the version.
-   Fill in **What's New in This Version** in both languages; everything else is
-   copied from the last version.
+   Write **What's New** into `AppStore/metadata/<language>/release_notes.txt`,
+   then `fastlane metadata` (or `fastlane metadata screenshots:false`).
 4. New screenshots only if the screens changed: `AppStore/screenshots.sh`.
 5. Pick the build, submit, release as in steps 8–10.
 

@@ -1,0 +1,1 @@
+scannen,pdf,ocr,dokument,beleg,rechnung,brief,papierlos,texterkennung,ablage,quittung,dateien,ki

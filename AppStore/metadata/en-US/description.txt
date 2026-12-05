@@ -1,0 +1,19 @@
+Sola Scanner turns paper into tidy, searchable PDFs and files them where you want them.
+
+Point the camera at a letter, invoice or receipt. Sola Scanner reads the text and saves a PDF you can search, right in the folder you picked: on your device, in iCloud Drive, on a USB drive or with any storage provider in the Files app.
+
+NAMED FOR YOU
+With Apple Intelligence, the app reads the title, sender, date, amount and a short summary from the document. You decide how files are named: "{Date} {Title}" becomes "2026-10-14 Electricity bill October.pdf". The file date matches the date printed on the document, so the Files app sorts your papers by when they were written.
+
+FIND IT AGAIN
+Every PDF gets a text layer, so the Files app finds documents by any word in them. Your recent scans are searchable in the app and in your device's search, by name, text, sender and keywords.
+
+MORE THAN THE CAMERA
+• Turn photos into PDFs
+• Open existing PDFs: give the pages a cleaner look (enhanced, grayscale, black & white), add text recognition to image-only PDFs, and let Apple Intelligence name them
+• Save each page as its own document, or all pages in one
+
+PRIVATE BY DESIGN
+Text recognition and Apple Intelligence run on your device. No account, no server, no ads, no tracking. The app collects no data.
+
+Reading title, sender and date needs a device that supports Apple Intelligence, with Apple Intelligence turned on. Without it, Sola Scanner saves your scans with text recognition only.

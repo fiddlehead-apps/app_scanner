@@ -2,8 +2,10 @@
 
 ## Overview
 
-Developer scripts that are not part of the app build. The only script so far,
-`make_icon.py`, draws the Sola Scanner app icon: a slim white line drawing (a
+Developer scripts that are not part of the app build. `noalpha.swift` removes
+the alpha channel from PNGs in place (App Store Connect rejects screenshots with
+one; `AppStore/screenshots.sh` runs it: `swift tools/noalpha.swift <png>...`).
+`make_icon.py` draws the Sola Scanner app icon: a slim white line drawing (a
 page with three text lines inside the four corner brackets of a scan frame) on
 the brand color. One line ends in a fern spiral (fiddlehead), the shared mark of
 the Sola apps.

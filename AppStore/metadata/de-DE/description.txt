@@ -1,0 +1,19 @@
+Sola Scanner macht aus Papier ordentliche, durchsuchbare PDFs und legt sie dort ab, wo du sie haben willst.
+
+Halte die Kamera auf einen Brief, eine Rechnung oder einen Kassenbon. Sola Scanner liest den Text und speichert ein durchsuchbares PDF direkt in deinem Ordner: auf dem Gerät, in iCloud Drive, auf einem USB-Stick oder bei jedem Speicheranbieter in der Dateien-App.
+
+AUTOMATISCH BENANNT
+Mit Apple Intelligence liest die App Titel, Absender, Datum, Betrag und eine kurze Zusammenfassung aus dem Dokument. Du bestimmst, wie die Dateien heißen: Aus „{Datum} {Titel}“ wird „2026-10-14 Stromrechnung Oktober.pdf“. Das Dateidatum ist das Datum auf dem Dokument, so sortiert die Dateien-App deine Unterlagen danach, wann sie geschrieben wurden.
+
+SCHNELL WIEDERGEFUNDEN
+Jedes PDF bekommt eine Textebene, so findet die Dateien-App Dokumente über jedes Wort darin. Deine letzten Scans durchsuchst du in der App und in der Suche des Geräts, nach Name, Text, Absender und Stichwörtern.
+
+MEHR ALS DIE KAMERA
+• Fotos in PDFs verwandeln
+• Vorhandene PDFs öffnen: Seiten aufbessern (verbessert, Graustufen, Schwarzweiß), Bild-PDFs mit Texterkennung versehen und von Apple Intelligence benennen lassen
+• Jede Seite als eigenes Dokument speichern oder alle Seiten in einem
+
+PRIVAT VON GRUND AUF
+Texterkennung und Apple Intelligence laufen auf deinem Gerät. Kein Konto, kein Server, keine Werbung, kein Tracking. Die App sammelt keine Daten.
+
+Für Titel, Absender und Datum braucht es ein Gerät, das Apple Intelligence unterstützt, mit eingeschalteter Apple Intelligence. Ohne sie speichert Sola Scanner deine Scans mit Texterkennung.

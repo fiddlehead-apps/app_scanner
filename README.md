@@ -240,7 +240,9 @@ To rebuild the icon, run `python3 tools/make_icon.py`.
 
 To ship a beta, follow [TestFlight/GUIDE.md](./TestFlight/GUIDE.md). To release
 in the App Store, follow [AppStore/GUIDE.md](./AppStore/GUIDE.md); the store
-texts are in [AppStore/LISTING.md](./AppStore/LISTING.md).
+texts are in `AppStore/metadata/` (fastlane format, overview in
+[AppStore/LISTING.md](./AppStore/LISTING.md)). `fastlane check | status | metadata |
+build | select_build` checks, uploads and attaches them (see `fastlane/Fastfile`).
 The app page, privacy policy and support page live on the Fiddlehead website
 (repository `fiddlehead-apps/fiddlehead.eu`, folder `sola-scanner/`):
 <https://fiddlehead.eu/sola-scanner/>.

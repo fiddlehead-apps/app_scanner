@@ -1,0 +1,1 @@
+Scan a letter and Apple Intelligence names it, finds sender, date and amount, and files it as a searchable PDF in the folder you choose. All on your device.
