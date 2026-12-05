@@ -32,6 +32,7 @@ final class Store {
         splitPages = saved.splitPages
         useAI = saved.useAI
         loading = false
+        Spotlight.index(records)
     }
 
     private func save() {
@@ -75,6 +76,12 @@ final class Store {
         save()
     }
 
+    /// The known folder a file lies in, e.g. a PDF opened from the Files app.
+    func folder(containing file: URL) -> Folder? {
+        let parent = file.deletingLastPathComponent().resolvingSymlinksInPath().standardizedFileURL
+        return folders.first { resolve($0)?.resolvingSymlinksInPath().standardizedFileURL == parent }
+    }
+
     /// The folder's location, nil if it is gone or no longer allowed.
     func resolve(_ folder: Folder) -> URL? {
         guard let bookmark = folder.bookmark else { return Files.localFolder }
@@ -99,9 +106,28 @@ final class Store {
         return counter
     }
 
+    /// Writes into the current folder, or into the app's own folder if that fails, so no scan gets lost.
+    /// Sets the file date to the date on the document if there is one.
+    func write(_ data: Data, name: String, date: Date?) throws -> (folder: Folder, fileName: String) {
+        let folder = currentFolder
+        if let url = resolve(folder), let fileName = try? Files.write(data, name: name, in: url) {
+            if let date { Files.setDate(date, of: fileName, in: url) }
+            return (folder, fileName)
+        }
+        guard !folder.isLocal else { throw Files.Failure.folderGone }
+        let fileName = try Files.write(data, name: name, in: Files.localFolder)
+        if let date { Files.setDate(date, of: fileName, in: Files.localFolder) }
+        return (.local, fileName)
+    }
+
+    /// Puts the scan on top of the list. An older entry for the same file is replaced.
     func add(_ record: ScanRecord) {
+        let old = records.filter { $0.folderID == record.folderID && $0.fileName == record.fileName }
+        records.removeAll { old.contains($0) }
         records.insert(record, at: 0)
         save()
+        Spotlight.remove(old.map(\.id))
+        Spotlight.index([record])
     }
 
     func rename(_ record: ScanRecord, to name: String) throws -> ScanRecord {
@@ -110,6 +136,7 @@ final class Store {
         guard let index = records.firstIndex(where: { $0.id == record.id }) else { return record }
         records[index].fileName = fileName
         save()
+        Spotlight.index([records[index]])
         return records[index]
     }
 
@@ -120,11 +147,13 @@ final class Store {
         }
         records.removeAll { $0.id == record.id }
         save()
+        Spotlight.remove([record.id])
     }
 
     func clearHistory() {
         records = []
         save()
+        Spotlight.removeAll()
     }
 
     /// The scan's PDF, nil if the file was moved or deleted.

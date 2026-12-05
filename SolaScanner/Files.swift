@@ -49,6 +49,69 @@ nonisolated enum Files {
         }
     }
 
+    /// Sets created and modified date, so the Files app sorts by the date on the document. Best effort.
+    static func setDate(_ date: Date, of fileName: String, in folder: URL) {
+        try? access(folder) { setDate(date, at: folder.appending(path: fileName)) }
+    }
+
+    // MARK: Single files opened from the Files app
+
+    /// Reads a PDF the user opened. Access is granted for this one file, not its folder.
+    static func read(_ file: URL) throws -> Data {
+        try accessFile(file) {
+            var result: Result<Data, Error> = .failure(Failure.folderGone)
+            var error: NSError?
+            NSFileCoordinator().coordinate(readingItemAt: file, options: [], error: &error) { url in
+                result = Result { try Data(contentsOf: url) }
+            }
+            if let error { throw error }
+            return try result.get()
+        }
+    }
+
+    /// Overwrites an opened file, then tries to rename it. Returns the URL it ends up at;
+    /// `renamed` is false when the place doesn't allow renaming and the file kept its name.
+    static func replace(_ file: URL, with data: Data, name: String, date: Date?) throws -> (url: URL, renamed: Bool) {
+        try accessFile(file) {
+            try coordinate(writing: file, options: .forReplacing) { url in
+                try data.write(to: url, options: .atomic)
+            }
+            var result = (url: file, renamed: true)
+            let target = name + ".pdf"
+            if target != file.lastPathComponent {
+                do {
+                    try coordinate(writing: file, options: .forMoving) { url in
+                        var url = url
+                        var values = URLResourceValues()
+                        values.name = target
+                        try url.setResourceValues(values)
+                    }
+                    result.url = file.deletingLastPathComponent().appending(path: target)
+                } catch {
+                    result.renamed = false
+                }
+            }
+            if let date { setDate(date, at: result.url) }
+            return result
+        }
+    }
+
+    private static func setDate(_ date: Date, at file: URL) {
+        try? coordinate(writing: file, options: .contentIndependentMetadataOnly) { url in
+            var url = url
+            var values = URLResourceValues()
+            values.creationDate = date
+            values.contentModificationDate = date
+            try url.setResourceValues(values)
+        }
+    }
+
+    private static func accessFile<T>(_ file: URL, _ body: () throws -> T) throws -> T {
+        let scoped = file.startAccessingSecurityScopedResource()
+        defer { if scoped { file.stopAccessingSecurityScopedResource() } }
+        return try body()
+    }
+
     static func read(_ fileName: String, in folder: URL) throws -> Data {
         try access(folder) {
             var result: Result<Data, Error> = .failure(Failure.folderGone)

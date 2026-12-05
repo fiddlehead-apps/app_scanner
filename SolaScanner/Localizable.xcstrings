@@ -97,6 +97,16 @@
         }
       }
     },
+    "Apple Intelligence couldn't read anything useful from this document.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence konnte aus diesem Dokument nichts Brauchbares lesen."
+          }
+        }
+      }
+    },
     "Apple Intelligence is reading document %lld of %lld…": {
       "localizations": {
         "de": {
@@ -127,12 +137,22 @@
         }
       }
     },
-    "Apple Intelligence reads title, sender, date and amount. Runs on this iPhone.": {
+    "Apple Intelligence reads title, sender, date and amount. Runs on this device.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple Intelligence liest Titel, Absender, Datum und Betrag. Läuft auf diesem iPhone."
+            "value": "Apple Intelligence liest Titel, Absender, Datum und Betrag. Läuft auf diesem Gerät."
+          }
+        }
+      }
+    },
+    "Black & White": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schwarzweiß"
           }
         }
       }
@@ -203,6 +223,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vertrag"
+          }
+        }
+      }
+    },
+    "Copy goes to “%@”": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopie landet in „%@“"
           }
         }
       }
@@ -287,6 +317,16 @@
         }
       }
     },
+    "Enhanced": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbessert"
+          }
+        }
+      }
+    },
     "Example: %@": {
       "localizations": {
         "de": {
@@ -303,6 +343,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dateiname"
+          }
+        }
+      }
+    },
+    "Files app → On My iPad": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateien-App → Auf meinem iPad"
           }
         }
       }
@@ -347,6 +397,16 @@
         }
       }
     },
+    "Grayscale": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Graustufen"
+          }
+        }
+      }
+    },
     "Invoice": {
       "localizations": {
         "de": {
@@ -363,6 +423,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Brief"
+          }
+        }
+      }
+    },
+    "Made from your name template.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus deiner Namensvorlage gebildet."
           }
         }
       }
@@ -457,6 +527,39 @@
         }
       }
     },
+    "Opening the PDF…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF wird geöffnet …"
+          }
+        }
+      }
+    },
+    "Original": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original"
+          }
+        }
+      }
+    },
+    "PDF": {
+      "shouldTranslate": false
+    },
+    "Page look": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aussehen der Seiten"
+          }
+        }
+      }
+    },
     "Photos": {
       "localizations": {
         "de": {
@@ -467,12 +570,32 @@
         }
       }
     },
+    "Preview of page 1 of %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorschau von Seite 1 von %lld"
+          }
+        }
+      }
+    },
     "Read by Apple Intelligence, may contain mistakes.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Von Apple Intelligence gelesen, kann Fehler enthalten."
+          }
+        }
+      }
+    },
+    "Read title, sender and date": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titel, Absender und Datum lesen"
           }
         }
       }
@@ -517,6 +640,16 @@
         }
       }
     },
+    "Redrawing the pages and reading the text…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seiten werden neu gezeichnet und gelesen …"
+          }
+        }
+      }
+    },
     "Remove from list": {
       "localizations": {
         "de": {
@@ -537,12 +670,32 @@
         }
       }
     },
+    "Replace original": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ersetzen"
+          }
+        }
+      }
+    },
     "Reset": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Zurücksetzen"
+          }
+        }
+      }
+    },
+    "Save copy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopie sichern"
           }
         }
       }
@@ -660,12 +813,32 @@
         }
       }
     },
-    "Text recognition and Apple Intelligence run on this iPhone. No account, no server, nothing leaves the device.": {
+    "Suggests a file name from your name template and fills in title, sender, date, keywords and summary.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Texterkennung und Apple Intelligence laufen auf diesem iPhone. Kein Konto, kein Server, nichts verlässt das Gerät."
+            "value": "Schlägt einen Dateinamen nach deiner Namensvorlage vor und liest Titel, Absender, Datum, Stichwörter und Zusammenfassung."
+          }
+        }
+      }
+    },
+    "Text recognition and Apple Intelligence run on this device. No account, no server, nothing is uploaded.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texterkennung und Apple Intelligence laufen auf diesem Gerät. Kein Konto, kein Server, nichts wird hochgeladen."
+          }
+        }
+      }
+    },
+    "The PDF has no text yet. Saving adds text recognition, so the Files app can search it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das PDF enthält noch keinen Text. Beim Sichern kommt die Texterkennung dazu, dann findet die Dateien-App den Inhalt."
           }
         }
       }
@@ -690,6 +863,36 @@
         }
       }
     },
+    "The file isn't a PDF that can be opened.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Datei ist kein PDF, das sich öffnen lässt."
+          }
+        }
+      }
+    },
+    "The file isn't in one of the app's folders, so it doesn't appear under Recent scans.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Datei liegt in keinem Ordner der App und erscheint deshalb nicht unter „Letzte Scans“."
+          }
+        }
+      }
+    },
+    "The file was saved, but this place doesn't allow renaming it, so it kept its name.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Datei wurde gesichert, aber dieser Speicherort erlaubt kein Umbenennen. Sie behält ihren Namen."
+          }
+        }
+      }
+    },
     "The folder can't be reached anymore. Pick it again.": {
       "localizations": {
         "de": {
@@ -710,6 +913,26 @@
         }
       }
     },
+    "The original file is overwritten with the new version.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Originaldatei wird mit der neuen Fassung überschrieben."
+          }
+        }
+      }
+    },
+    "The pages are redrawn and their text is read again.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Seiten werden neu gezeichnet und ihr Text neu gelesen."
+          }
+        }
+      }
+    },
     "The pages couldn't be read.": {
       "localizations": {
         "de": {
@@ -720,12 +943,32 @@
         }
       }
     },
-    "This iPhone doesn't support Apple Intelligence. Scans are saved with text recognition only.": {
+    "This PDF has its own text, probably made on a computer. A page look turns the pages into pictures: the text stays searchable but is no longer sharp.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dieses iPhone unterstützt Apple Intelligence nicht. Scans werden nur mit Texterkennung gespeichert."
+            "value": "Dieses PDF enthält eigenen Text, wohl am Computer erstellt. Ein neues Aussehen macht die Seiten zu Bildern: Der Text bleibt durchsuchbar, ist aber nicht mehr gestochen scharf."
+          }
+        }
+      }
+    },
+    "This PDF is protected with a password.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses PDF ist mit einem Passwort geschützt."
+          }
+        }
+      }
+    },
+    "This device doesn't support Apple Intelligence. Scans are saved with text recognition only.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Gerät unterstützt Apple Intelligence nicht. Scans werden nur mit Texterkennung gespeichert."
           }
         }
       }
@@ -776,6 +1019,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ohne Apple Intelligence wird Titel zu „Scan“, Absender und Art bleiben leer."
+          }
+        }
+      }
+    },
+    "“%@” couldn't be reached, so the copy went into the Sola Scanner folder. Pick the folder again in the settings.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ war nicht erreichbar, deshalb liegt die Kopie im Ordner Sola Scanner. Wähle den Ordner in den Einstellungen neu."
           }
         }
       }

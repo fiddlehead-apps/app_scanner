@@ -41,7 +41,8 @@ final class Processor {
             let name = FileName.make(store.template, .init(now: now, info: info, number: store.takeNumber()))
             let data = await PDFMaker.make(document, title: info?.title ?? name, info: info)
             do {
-                let (folder, fileName) = try write(data, name: name)
+                let (folder, fileName) = try store.write(data, name: name, date: info?.printedDate)
+                if folder.id != store.currentFolder.id { fellBack = store.currentFolder.name }
                 let record = ScanRecord(fileName: fileName, folderID: folder.id, folderName: folder.name, created: now,
                                         pages: document.count, text: String(text.prefix(20_000)), info: info)
                 store.add(record)
@@ -52,16 +53,5 @@ final class Processor {
             }
         }
         phase = .done
-    }
-
-    /// Writes into the current folder, or into the app's own folder if that fails, so no scan gets lost.
-    private func write(_ data: Data, name: String) throws -> (Folder, String) {
-        let folder = store.currentFolder
-        if let url = store.resolve(folder), let fileName = try? Files.write(data, name: name, in: url) {
-            return (folder, fileName)
-        }
-        guard !folder.isLocal else { throw Files.Failure.folderGone }
-        fellBack = folder.name
-        return (.local, try Files.write(data, name: name, in: Files.localFolder))
     }
 }

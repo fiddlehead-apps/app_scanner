@@ -1,5 +1,6 @@
 import Foundation
 import FoundationModels
+import NaturalLanguage
 
 /// Reads facts from a document's text with Apple Intelligence's on-device model.
 /// Nothing leaves the iPhone.
@@ -10,13 +11,13 @@ nonisolated enum Assistant {
         var message: String {
             switch self {
             case .ready:
-                String(localized: "Apple Intelligence reads title, sender, date and amount. Runs on this iPhone.")
+                String(localized: "Apple Intelligence reads title, sender, date and amount. Runs on this device.")
             case .notEnabled:
                 String(localized: "Turn on Apple Intelligence in the Settings app to read facts from documents.")
             case .notReady:
                 String(localized: "Apple Intelligence is still getting ready (downloading its model). Try again later.")
             case .unsupported:
-                String(localized: "This iPhone doesn't support Apple Intelligence. Scans are saved with text recognition only.")
+                String(localized: "This device doesn't support Apple Intelligence. Scans are saved with text recognition only.")
             }
         }
     }
@@ -45,7 +46,7 @@ nonisolated enum Assistant {
             do {
                 let session = LanguageModelSession(instructions: instructions)
                 let response = try await session.respond(
-                    to: "Document text:\n\n\(text.prefix(limit))",
+                    to: "\(languageHint(text))Document text:\n\n\(text.prefix(limit))",
                     generating: Facts.self,
                     options: GenerationOptions(samplingMode: .greedy))
                 return response.content.info
@@ -54,6 +55,13 @@ nonisolated enum Assistant {
             }
         }
         return nil
+    }
+
+    /// Names the document's language, so the model doesn't guess it (it wrote Spanish for an English letter).
+    private static func languageHint(_ text: String) -> String {
+        guard let code = NLLanguageRecognizer.dominantLanguage(for: text)?.rawValue,
+              let name = Locale(identifier: "en").localizedString(forLanguageCode: code) else { return "" }
+        return "The document is written in \(name). Write title, summary and keywords in \(name).\n\n"
     }
 }
 
@@ -71,7 +79,7 @@ nonisolated struct Facts {
     @Guide(description: "The main date printed on the document (invoice date, letter date) as YYYY-MM-DD. Empty if there is none.")
     var date: String
 
-    @Guide(description: "Total amount to pay or paid, with currency, e.g. '84,20 €'. Empty if there is none.")
+    @Guide(description: "Total amount to pay or paid, with currency, written as on the document, e.g. '84,20 €' or '$84.20'. Empty if there is none.")
     var amount: String
 
     @Guide(description: "One or two sentences on what the document is about and what the reader has to do, if anything.")
