@@ -25,8 +25,8 @@ open-source list in `index.md` links its repository.
 1. Look over the pages locally if you like (`bundle exec jekyll serve` in that
    repository), then commit and push it.
 2. After a minute or two, all three URLs above should open in a browser.
-3. Once the app is live, put the App Store link into `sola-scanner/index.md`
-   (where the TODO comment is).
+3. Once the app is live, add its App Store link to the website: `appstore:` in
+   `_data/apps.yml`, entry `sola-scanner` (fiddlehead.eu PR #1 adds the button).
 
 ## Step 2: Commit this repository
 
@@ -66,6 +66,8 @@ categories and the age rating for both languages. By hand, here:
 3. Click **Save**.
 
 ## Step 5: Pricing and Availability
+
+Done on 5 Dec 2026 via the API: Free (base country Germany), all 175 countries or regions, new ones automatically. `fastlane pricing` does the same for a new app and leaves a set price alone. By hand:
 
 **Pricing and Availability** (left, under *General*):
 
